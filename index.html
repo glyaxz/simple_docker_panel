@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Docker Monitor · TrueNAS</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="presentation">
+              <path d="M7 17h5v5H7zm7 0h5v5h-5zm7 0h5v5h-5zm7 0h5v5h-5zM14 10h5v5h-5zm7 0h5v5h-5zm0-7h5v5h-5zM7 24h27c-.7 5.2-4.1 8.5-10.2 9.5H16C9.8 32.2 7 28.9 7 24z" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">TRUENAS · DOCKER ENGINE</p>
+            <h1>Docker Monitor</h1>
+          </div>
+        </div>
+        <div class="connection">
+          <span id="connection-dot" class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label">Conectando…</span>
+          <span class="separator" aria-hidden="true"></span>
+          <span id="last-updated">—</span>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="Resumen de contenedores">
+        <article class="summary-card">
+          <span class="summary-label">TOTAL</span>
+          <strong id="total-count">—</strong>
+          <span class="summary-detail">contenedores</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">EN EJECUCIÓN</span>
+          <strong id="running-count" class="text-green">—</strong>
+          <span class="summary-detail">activos ahora</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">DETENIDOS</span>
+          <strong id="stopped-count" class="text-muted">—</strong>
+          <span class="summary-detail">no activos</span>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="containers-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="containers-heading">Contenedores</h2>
+            <p class="panel-description">Estado e información reportada por Docker</p>
+          </div>
+          <div class="controls">
+            <label class="search">
+              <span class="sr-only">Buscar contenedores</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg>
+              <input id="search" type="search" placeholder="Buscar…" autocomplete="off">
+            </label>
+            <select id="state-filter" aria-label="Filtrar por estado">
+              <option value="all">Todos</option>
+              <option value="running">En ejecución</option>
+              <option value="stopped">Detenidos</option>
+            </select>
+            <button id="refresh-button" class="refresh-button" type="button" aria-label="Actualizar ahora">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.5 6.5 0 0 0 5 5.5L3.5 7"></path><path d="M3.5 3.5V7H7"></path><path d="M3.5 12A6.5 6.5 0 0 0 15 14.5l1.5-1.5"></path><path d="M16.5 16.5V13H13"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="error-message" class="error-message" role="status" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">CONTENEDOR</th>
+                <th scope="col">IMAGEN</th>
+                <th scope="col">ESTADO</th>
+                <th scope="col">PUERTOS</th>
+                <th scope="col">ID</th>
+              </tr>
+            </thead>
+            <tbody id="container-rows">
+              <tr><td class="empty-state" colspan="5">Cargando contenedores…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="panel-footer">
+          <span>Actualización automática cada 10 segundos</span>
+          <span id="visible-count"></span>
+        </footer>
+      </section>
+      <p class="footer-note">Monitor de solo lectura · Sin control de arranque o parada</p>
+    </main>
+  </body>
+</html>

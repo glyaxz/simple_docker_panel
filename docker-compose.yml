@@ -1,0 +1,36 @@
+services:
+  truenas-docker-widget:
+    image: python:3.13-alpine
+    container_name: truenas-docker-widget
+    restart: unless-stopped
+    command: ["python", "/app/server.py"]
+    environment:
+      DOCKER_SOCKET: /var/run/docker.sock
+      PORT: "8080"
+    ports:
+      - "${WIDGET_PORT:-8765}:8080/tcp"
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./index.html:/app/index.html:ro
+      - ./app.js:/app/app.js:ro
+      - ./styles.css:/app/styles.css:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    mem_limit: 128m
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
